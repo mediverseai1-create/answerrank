@@ -1,0 +1,5 @@
+export const posts = [
+  { slug: "why-ai-answers-matter", title: "Why AI answers are the new first impression", body: ["More buyers now begin with a question to an AI assistant rather than a list of links. The answer they read first shapes which brands they consider.", "Tracking that answer is the starting point. Record the questions your customers ask, run them regularly and note whether your brand appears and how it is described."] },
+  { slug: "choosing-prompts-to-track", title: "How to choose which questions to track", body: ["Start with questions that sit close to a purchase: comparisons, best-of lists and how-to questions in your category.", "Keep the set small at first. Twenty well-chosen questions tell you more than two hundred vague ones."] },
+  { slug: "reading-visibility-score", title: "Reading your visibility score", body: ["The score is the share of recorded answers that mention your brand. It is a simple ratio, calculated from stored runs, not an estimate.", "Watch the trend rather than a single day. AI answers vary, so repeated runs give a steadier picture."] },
+];
