@@ -23,3 +23,23 @@ export const plans = [
   { id: "pro", name: "Pro", price: "$97", link: process.env.NEXT_PUBLIC_PAY_LINK_PRO || "https://buy.stripe.com/test_3cIeVdgNyeFL2Bt4JA2Ji02", prompts: 200, runs: 2000, perks: ["200 tracked prompts", "2,000 runs per month", "Unlimited context items", "Priority support"] },
 ];
 export const planLimits: Record<string, { prompts: number; runs: number }> = Object.fromEntries(plans.map(p => [p.id, { prompts: p.prompts, runs: p.runs }]));
+
+features.push(
+  { slug: "benchmarking", name: "Benchmarking", blurb: "Compare your visibility with the rivals you track.", body: "See your visibility score next to the competitors you list in Settings, using the same prompts and the same runs, so the comparison is like for like." },
+  { slug: "factcheck", name: "Fact Check", blurb: "Catch answers that get your brand wrong.", body: "Read the full text of each recorded answer next to your Context Manager entries so you can spot claims that contradict what you know to be true." },
+  { slug: "shopping", name: "Product Visibility", blurb: "Watch how AI recommends products in your category.", body: "Track buying questions such as best-of and comparison prompts, then see which products and brands the engine names first." },
+  { slug: "documents", name: "Drafts & Documents", blurb: "Every AI Marketer draft is saved and reviewable.", body: "Drafts are stored with the request that produced them, so your team can review, reuse and refine them. Nothing is published automatically." },
+);
+
+export const integrations = [
+  { name: "Gemini", status: "Live", d: "Answer engine used to run your tracked prompts." },
+  { name: "Supabase", status: "Live", d: "Authentication, database and row-level security." },
+  { name: "Stripe", status: "Live", d: "Payment links with verified webhook activation." },
+  { name: "CSV export", status: "Live", d: "Download every recorded run for your own reports." },
+  { name: "Additional answer engines", status: "Planned", d: "More engines added to the same prompt workflow." },
+  { name: "Analytics and CDN traffic sources", status: "Planned", d: "Connect crawler and referral data for Crawler Analytics." },
+];
+
+export const changelog = [
+  ["Current", "Prompt tracking, Gemini runs, visibility score, competitor tracking, context manager, AI Marketer drafts, CSV export, Stripe-verified plans."],
+];

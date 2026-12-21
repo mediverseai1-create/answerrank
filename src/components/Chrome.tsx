@@ -65,13 +65,13 @@ export function Footer() {
   );
   return (
     <footer className="border-t border-line bg-black">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-5">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-6">
         <div><Logo /><p className="mt-3 text-sm text-neutral-500">Track and improve how AI answers talk about your brand.</p></div>
         {col("Platform", features.slice(0, 5).map(f => [f.name, `/features/${f.slug}`]))}
         {col("Solutions", solutions.slice(0, 5).map(f => [f.name, `/solutions/${f.slug}`]))}
-        {col("Company", [["About", "/about"], ["Customers", "/customers"], ["Pricing", "/pricing"], ["Contact", "/contact"]])}
-        {col("Resources", [["Blog & research", "/resources"], ["Sign in", "/login"], ["Sign up", "/signup"], ["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"]])}
-      </div>
+        {col("Resources", [["Blog", "/resources"], ["Research", "/research"], ["Events", "/events"], ["Community", "/community"], ["Changelog", "/changelog"]])}
+        {col("Company", [["About", "/about"], ["Customers", "/customers"], ["Pricing", "/pricing"], ["Enterprise", "/enterprise"], ["Integrations", "/integrations"], ["Partners", "/partners"], ["Careers", "/careers"], ["Newsroom", "/newsroom"], ["Contact", "/contact"], ["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"]])}
+              </div>
       <div className="border-t border-line py-5 text-center text-xs text-neutral-600">© {new Date().getFullYear()} AnswerRank. All rights reserved.</div>
     </footer>
   );

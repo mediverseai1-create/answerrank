@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Page, CTA } from "@/components/Chrome";
 import { features } from "@/lib/site";
+import { posts } from "@/lib/posts";
 
 const brands = ["Northwind", "Lumio", "Brightpath", "Quillon", "Aster&Co", "Fieldnote"];
 const roles = ["Search", "Content", "Social", "Growth", "PR & Comms", "Product", "Brand"];
@@ -65,6 +66,26 @@ export default function Home() {
         <h2 className="text-4xl font-semibold tracking-tight">Every result feeds the next draft</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">{loops.map(([t, d]) => <div key={t} className="card p-6"><h3 className="text-lg">{t}</h3><p className="mt-2 text-sm text-neutral-400">{d}</p></div>)}</div>
       </section>
+
+      <section className="border-t border-line py-20"><div className="mx-auto max-w-6xl px-4">
+        <h2 className="text-4xl font-semibold tracking-tight">See every team's results in one view</h2>
+        <p className="mt-3 text-neutral-400">A sample of the overview you get after your first runs (sample data).</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[["Runs recorded", "1,240"], ["Visibility score", "42%"], ["Avg. position", "2.3"]].map(([t, v]) => <div key={t} className="card p-5"><div className="text-sm text-neutral-500">{t}</div><div className="mt-2 text-3xl font-semibold">{v}</div></div>)}
+        </div>
+        <div className="card mt-4 p-5"><div className="mb-3 text-sm text-neutral-400">Visibility over time</div>
+          <svg viewBox="0 0 400 90" className="w-full"><polyline fill="none" stroke="#7be0b9" strokeWidth="2" points="0,70 50,62 100,66 150,48 200,52 250,34 300,38 350,22 400,18" /></svg></div>
+      </div></section>
+
+      <section className="border-t border-line py-20"><div className="mx-auto max-w-6xl px-4">
+        <div className="flex items-end justify-between"><h2 className="text-4xl font-semibold tracking-tight">Connects to your stack</h2><Link href="/integrations" className="text-sm text-accent-ink">Browse integrations →</Link></div>
+        <div className="mt-8 grid gap-4 md:grid-cols-4">{["Gemini", "Supabase", "Stripe", "CSV export"].map(n => <div key={n} className="card p-5 text-center">{n}</div>)}</div>
+      </div></section>
+
+      <section className="border-t border-line py-20"><div className="mx-auto max-w-6xl px-4">
+        <div className="flex items-end justify-between"><h2 className="text-4xl font-semibold tracking-tight">Notes from the field</h2><Link href="/research" className="text-sm text-accent-ink">See all →</Link></div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">{posts.map(p => <Link key={p.slug} href={`/resources/${p.slug}`} className="card p-6 hover:border-neutral-600"><h3 className="text-lg">{p.title}</h3><p className="mt-2 text-sm text-neutral-500">{p.body[0]}</p></Link>)}</div>
+      </div></section>
 
       <section className="mx-auto max-w-6xl px-4 pb-20"><div className="grid gap-4 md:grid-cols-3">
         {[["Secure by design", "Row-level isolation keeps every workspace's data separate."], ["Connected to your stack", "Export results as CSV and bring them into your own reports."], ["Research you can use", "Notes on how AI engines choose what to cite."]].map(([t, d]) => <div key={t} className="card p-6"><h3 className="text-lg">{t}</h3><p className="mt-2 text-sm text-neutral-400">{d}</p></div>)}</div></section>
