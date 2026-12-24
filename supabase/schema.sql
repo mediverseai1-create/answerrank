@@ -55,3 +55,10 @@ end $$;
 -- Users may only READ their subscription; only the service role (webhook) writes it.
 drop policy if exists "read_own_sub" on public.subscriptions;
 create policy "read_own_sub" on public.subscriptions for select using (auth.uid() = user_id);
+
+-- Table permissions (RLS above still limits rows to their owner).
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on public.brands, public.prompts, public.runs, public.context_items, public.drafts to authenticated;
+revoke insert, update, delete on public.subscriptions from anon, authenticated;
+grant select on public.subscriptions to authenticated;
+grant all on public.brands, public.prompts, public.runs, public.context_items, public.drafts, public.subscriptions to service_role;
