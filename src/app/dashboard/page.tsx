@@ -16,7 +16,7 @@ export default async function Overview() {
   const mentioned = all.filter(r => r.mentioned);
   const score = all.length ? Math.round((mentioned.length / all.length) * 100) : null;
   const pos = mentioned.filter(r => r.position).map(r => r.position as number);
-  const avgPos = pos.length ? (pos.reduce((a, b) => a + b, 0) / pos.length).toFixed(1) : "—";
+  const avgPos = pos.length ? (pos.reduce((a, b) => a + b, 0) / pos.length).toFixed(1) : "n/a";
   const byDay = new Map<string, [number, number]>();
   all.forEach(r => { const d = r.created_at.slice(0, 10); const [m, t] = byDay.get(d) ?? [0, 0]; byDay.set(d, [m + (r.mentioned ? 1 : 0), t + 1]); });
   const series = [...byDay].map(([day, [m, t]]) => ({ day: day.slice(5), score: Math.round((m / t) * 100) }));
@@ -27,7 +27,7 @@ export default async function Overview() {
       <h1 className="text-2xl font-semibold">Overview</h1>
       {!brand && <div className="card p-5 text-sm">Start by adding your brand in <Link className="underline" href="/dashboard/settings">Settings</Link>, then track a few prompts.</div>}
       <div className="grid gap-4 md:grid-cols-4">
-        {tile("Visibility score", score === null ? "—" : score + "%")}{tile("Avg. position", avgPos)}{tile("Runs this month", `${u.runs} / ${u.maxRuns}`)}{tile("Tracked prompts", `${u.prompts} / ${u.maxPrompts}`)}
+        {tile("Visibility score", score === null ? "n/a" : score + "%")}{tile("Avg. position", avgPos)}{tile("Runs this month", `${u.runs} / ${u.maxRuns}`)}{tile("Tracked prompts", `${u.prompts} / ${u.maxPrompts}`)}
       </div>
       <div className="card p-5"><div className="mb-3 text-sm text-neutral-400">Visibility over time</div>{series.length ? <Trend data={series} /> : <p className="text-sm text-neutral-500">No runs yet. Add a prompt and run it to see your trend.</p>}</div>
       <div className="card p-5"><div className="mb-3 text-sm text-neutral-400">Competitors named in answers</div>

@@ -9,15 +9,18 @@ export default function PromptsClient({ prompts, runs }: { prompts: P[]; runs: R
   const [text, setText] = useState(""), [err, setErr] = useState(""), [busy, setBusy] = useState<string | null>(null), [open, setOpen] = useState<string | null>(null);
   async function call(url: string, init: RequestInit, key: string) {
     setBusy(key); setErr("");
-    const r = await fetch(url, { ...init, headers: { "content-type": "application/json" } });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) setErr(j.error || "Something went wrong."); else router.refresh();
-    setBusy(null); return r.ok;
+    try {
+      const r = await fetch(url, { ...init, headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(90000) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) setErr(j.error || "Something went wrong."); else router.refresh();
+      return r.ok;
+    } catch { setErr("The request timed out. Please try again."); return false; }
+    finally { setBusy(null); }
   }
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Prompts</h1>
-      <form className="flex gap-2" onSubmit={async e => { e.preventDefault(); if (await call("/api/prompts", { method: "POST", body: JSON.stringify({ text }) }, "add")) setText(""); }}>
+      <form className="flex flex-col sm:flex-row gap-2" onSubmit={async e => { e.preventDefault(); if (await call("/api/prompts", { method: "POST", body: JSON.stringify({ text }) }, "add")) setText(""); }}>
         <input className="input" placeholder="e.g. What are the best project management tools for small teams?" value={text} onChange={e => setText(e.target.value)} />
         <button className="btn-white whitespace-nowrap" disabled={busy === "add"}>Add prompt</button>
       </form>

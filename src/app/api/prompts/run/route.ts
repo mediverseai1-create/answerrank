@@ -24,7 +24,7 @@ export async function POST(req: Request) {
 
   let answer: string;
   try { answer = await gemini(`Answer this question as a helpful assistant would, naming specific brands or products where relevant and mentioning sources if you know them:\n\n${prompt.text}`); }
-  catch (e) { return NextResponse.json({ error: "AI engine failed: " + (e as Error).message }, { status: 502 }); }
+  catch (e) { console.error(e); return NextResponse.json({ error: "The AI engine is busy. Please run this prompt again." }, { status: 502 }); }
 
   // Deterministic detection (no AI guessing for the numbers).
   const lower = answer.toLowerCase();

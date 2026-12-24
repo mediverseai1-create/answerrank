@@ -2,8 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AnswerRank — Win the answer in AI search",
-  description: "Track how AI engines talk about your brand and let an AI Marketer draft the work to improve it.",
+  title: "AnswerRank: AI answer visibility for B2B teams",
+  description: "AI that analyzes how AI engines recommend your business, finds the gaps and drafts the content to close them.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

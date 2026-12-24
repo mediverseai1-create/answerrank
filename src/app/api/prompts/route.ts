@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   const body = z.object({ text: z.string().trim().min(8).max(300) }).safeParse(await req.json().catch(() => null));
-  if (!body.success) return NextResponse.json({ error: "Enter a question of 8–300 characters." }, { status: 400 });
+  if (!body.success) return NextResponse.json({ error: "Enter a question of 8 to 300 characters." }, { status: 400 });
   const u = await getUsage(sb, user.id);
   if (u.prompts >= u.maxPrompts) return NextResponse.json({ error: `Your ${u.plan} plan allows ${u.maxPrompts} tracked prompts. Upgrade to add more.` }, { status: 402 });
   const { data, error } = await sb.from("prompts").insert({ user_id: user.id, text: body.data.text }).select().single();

@@ -22,8 +22,8 @@ export async function POST(req: Request) {
   const gaps = (runs ?? []).filter(r => !r.mentioned).map((r: any) => `- "${r.prompts?.text}" (rivals named: ${(r.competitors_mentioned || []).join(", ") || "none"})`).join("\n") || "None recorded yet.";
   const prompt = `You are the AI Marketer for ${brand.name}${brand.domain ? ` (${brand.domain})` : ""}.\nBrand context:\n${(ctx ?? []).map(c => `[${c.category}] ${c.title}: ${c.body}`).join("\n") || "(none provided)"}\n\nQuestions where the brand was NOT mentioned in recent AI answers:\n${gaps}\n\nTask: ${body.data.request}\n\nUse only facts from the context; do not invent statistics or claims. Mark anything you are unsure of as [verify].`;
   try {
-    const output = await gemini(prompt);
+    const output = (await gemini(prompt + "\nDo not use emojis or long dashes.")).replace(/\s*\u2014\s*/g, ", ").replace(/\p{Extended_Pictographic}/gu, "");
     const { data } = await sb.from("drafts").insert({ user_id: user.id, request: body.data.request, output }).select().single();
     return NextResponse.json({ draft: data });
-  } catch (e) { return NextResponse.json({ error: "AI engine failed: " + (e as Error).message }, { status: 502 }); }
+  } catch (e) { console.error(e); return NextResponse.json({ error: "The AI engine is busy. Please try again." }, { status: 502 }); }
 }

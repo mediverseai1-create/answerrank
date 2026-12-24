@@ -5,8 +5,11 @@ export default function MarketerClient({ drafts }: { drafts: { id: string; reque
   const router = useRouter(); const [q, setQ] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState("");
   async function go(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
-    const r = await fetch("/api/marketer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ request: q }) });
-    const j = await r.json().catch(() => ({})); if (!r.ok) setErr(j.error || "Failed"); else { setQ(""); router.refresh(); } setBusy(false);
+    try {
+      const r = await fetch("/api/marketer", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ request: q }), signal: AbortSignal.timeout(90000) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) setErr(j.error || "The draft could not be created."); else { setQ(""); router.refresh(); }
+    } catch { setErr("The request timed out. Please try again."); }
+    setBusy(false);
   }
   return (
     <div className="space-y-6">
